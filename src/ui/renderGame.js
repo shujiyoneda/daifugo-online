@@ -354,7 +354,7 @@ export function renderGame({
 
     roundEndHtml = `
       <div class="modal-backdrop">
-        <div class="modal-card">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-label="ゲーム結果">
           <div class="panel-header" style="margin-bottom:4px;">
             <h2 class="panel-title" style="font-size:18px;">第${view.round}ゲーム 結果</h2>
             <span class="round-pill">階級決定</span>
@@ -470,8 +470,7 @@ export function renderGame({
           ${handHtml}
         </div>
       </section>
-
-      ${roundEndHtml}
     </main>
+    ${roundEndHtml}
   `;
 }
