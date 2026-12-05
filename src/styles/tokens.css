@@ -1,0 +1,53 @@
+:root {
+  /* Table Felt & Surfaces */
+  --felt-center: #194d39;
+  --felt-mid: #113829;
+  --felt-edge: #0a2219;
+  --felt-rev-glow: rgba(186, 48, 48, 0.24);
+
+  --surface-card: rgba(11, 31, 24, 0.88);
+  --surface-elevated: rgba(16, 44, 34, 0.94);
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+
+  /* Warm Brass & Semantic Accents */
+  --gold: #e2be76;
+  --gold-bright: #f2d599;
+  --gold-deep: #b38a3f;
+  --gold-line: rgba(226, 190, 118, 0.24);
+  --gold-line-strong: rgba(226, 190, 118, 0.55);
+
+  --crimson: #d64545;
+  --crimson-soft: rgba(214, 69, 69, 0.18);
+  --emerald-ok: #4ec48b;
+  --amber-warn: #f0b14b;
+
+  /* Typography */
+  --ink-primary: #f6f4ee;
+  --ink-secondary: #aec4ba;
+  --ink-muted: #7f9b8f;
+  --ink-dark: #15211c;
+
+  /* Playing Cards */
+  --card-bg: #fdfbf6;
+  --card-border: #e3dccb;
+  --card-red: #c92a2a;
+  --card-black: #181c20;
+  --card-joker: #9b6a15;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --card-selected-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 2.5px var(--gold-bright);
+
+  /* Fonts */
+  --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-num: 'Outfit', 'Noto Sans JP', sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Safe Areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
