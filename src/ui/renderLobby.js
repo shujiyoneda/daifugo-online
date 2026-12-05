@@ -1,11 +1,18 @@
 import { RULE_ITEMS, RULE_PRESETS } from '../engine/constants.js';
 import { escapeHtml } from './cardView.js';
 
-export function renderLobby({ mode, roomCode, view, isHost }) {
+export function renderLobby({ mode, roomCode, view, isHost, netStatus = 'local' }) {
   const players = view.players || [];
   const rules = view.rules;
   const canStart = isHost && players.length >= 2;
   const canAddCpu = isHost && players.length < 5;
+
+  const netBadge =
+    mode === 'solo'
+      ? '<span class="round-pill">CPU対戦ロビー</span>'
+      : netStatus === 'online'
+        ? `<button type="button" class="round-pill" data-action="resync-net" title="タップで再同期">● オンライン</button>`
+        : `<button type="button" class="round-pill" style="border-color:rgba(240,177,75,0.7);color:var(--amber-warn);" data-action="resync-net">⟳ 再接続中…</button>`;
 
   const rulesHtml = RULE_ITEMS.map((item) => {
     const isOn = Boolean(rules[item.key]);
@@ -94,7 +101,7 @@ export function renderLobby({ mode, roomCode, view, isHost }) {
         <button id="btn-leave-lobby" type="button" class="btn btn-secondary btn-sm" data-action="leave-room">
           ← 退出
         </button>
-        <span class="round-pill">${mode === 'solo' ? 'CPU対戦ロビー' : 'オンラインロビー'}</span>
+        ${netBadge}
       </div>
 
       ${

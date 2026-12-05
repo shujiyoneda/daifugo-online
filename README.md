@@ -1,7 +1,7 @@
 # 大富豪オンライン (Daifugo Online)
 
 スマホで仲間内とすぐ遊べる、ブラウザベースのシンプルな大富豪Webゲームです。  
-GitHub Pages の静的ホスティングだけで動作し、WebRTC（PeerJS）によるルームコード対戦・ローカルルールON/OFF切替・CPU補充＆練習モードに対応しています。
+GitHub Pages の静的ホスティングだけで動作し、多重化された WebSocket（MQTT over WSS）によるルームコード対戦（4G/5G・Wi-Fi対応）・ローカルルールON/OFF切替・CPU補充＆練習モードに対応しています。
 
 🌐 **プレイURL**: https://shujiyoneda.github.io/daifugo-online/
 

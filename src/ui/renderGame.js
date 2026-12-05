@@ -30,6 +30,7 @@ export function renderGame({
   sortDesc,
   cutIn,
   isMuted,
+  netStatus = 'local',
 }) {
   const me = view.players.find((p) => p.id === view.myId);
   const opponents = getOrderedOpponents(view.players, view.myId);
@@ -388,7 +389,13 @@ export function renderGame({
       <header class="game-topbar">
         <div class="topbar-left">
           <span class="round-pill">第${view.round}戦</span>
-          ${mode !== 'solo' && roomCode ? `<span class="room-mini-pill">${escapeHtml(roomCode)}</span>` : ''}
+          ${
+            mode !== 'solo' && roomCode
+              ? `<button type="button" class="room-mini-pill" data-action="resync-net" title="タップで再同期" style="${
+                  netStatus === 'online' ? '' : 'color:var(--amber-warn);border:1px solid rgba(240,177,75,0.6);'
+                }">${netStatus === 'online' ? `● ${escapeHtml(roomCode)}` : '⟳ 再同期'}</button>`
+              : ''
+          }
         </div>
         <div class="topbar-actions">
           <button id="btn-toggle-mute" type="button" class="icon-btn" data-action="toggle-mute" aria-label="効果音切替">
